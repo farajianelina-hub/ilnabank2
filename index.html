@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Finance Dashboard</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  margin: 0;
+}
+
+.header {
+  text-align: center;
+  padding: 20px;
+  font-size: 24px;
+  background: #1e293b;
+}
+
+.container {
+  max-width: 500px;
+  margin: 30px auto;
+  background: #111827;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 8px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #22c55e;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.balance {
+  text-align: center;
+  font-size: 26px;
+  margin: 15px 0;
+  color: #38bdf8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">💰 Smart Finance Dashboard</div>
+
+<div class="container">
+
+<h2>Add Transaction</h2>
+
+<input id="title" placeholder="Title (e.g. Food)">
+<input id="amount" type="number" placeholder="Amount">
+
+<select id="type">
+  <option value="income">Income</option>
+  <option value="expense">Expense</option>
+</select>
+
+<button onclick="add()">Add</button>
+
+<div class="balance" id="balance">Balance: $0</div>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+let data = JSON.parse(localStorage.getItem("finance")) || [];
+let balance = 0;
+
+function add() {
+  let title = document.getElementById("title").value;
+  let amount = Number(document.getElementById("amount").value);
+  let type = document.getElementById("type").value;
+
+  if (!title || amount <= 0) return;
+
+  data.push({title, amount, type});
+  save();
+  render();
+}
+
+function save() {
+  localStorage.setItem("finance", JSON.stringify(data));
+}
+
+function render() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+  balance = 0;
+
+  data.forEach(item => {
+    if (item.type === "income") balance += item.amount;
+    else balance -= item.amount;
+
+    list.innerHTML += `<div>• ${item.title} : ${item.amount} (${item.type})</div>`;
+  });
+
+  document.getElementById("balance").innerText = "Balance: $" + balance;
+}
+
+render();
+
+</script>
+
+</body>
+</html>
